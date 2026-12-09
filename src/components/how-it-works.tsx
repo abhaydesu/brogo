@@ -18,9 +18,9 @@ const STEPS: {
 }[] = [
   {
     id: "pick",
-    kicker: "Pick your entry",
-    title: "Choose a field and where you're starting",
-    body: "Tell brogo what you want to learn and how much experience you have. It immediately lays out a starter path and the gentlest first readings for your level, with no sign-up or quiz.",
+    kicker: "Pick a topic",
+    title: "Choose a topic and your level",
+    body: "brogo shows you a reading path and the best first readings for you.",
     stat: "10 sec",
     statLabel: "To get your path",
     caption: "Step 01 · Matched to your level",
@@ -33,11 +33,11 @@ const STEPS: {
   },
   {
     id: "brief",
-    kicker: "Read the brief first",
-    title: "Understand the idea before opening the PDF",
-    body: "Every paper and blog post has its own explainer page on brogo: a plain-language summary, why it still matters, and the key ideas to watch for. Spend five minutes here so the original never feels like a wall.",
+    kicker: "Read the summary",
+    title: "Get the idea before the original",
+    body: "Every reading has a short plain-English summary and its key ideas.",
     stat: "133",
-    statLabel: "Plain-language briefs",
+    statLabel: "Summaries",
     caption: "Step 02 · Summary & key ideas",
     windows: [
       { x: 31, y: 27, w: 38, h: 48, tone: "deep" },
@@ -48,9 +48,9 @@ const STEPS: {
   },
   {
     id: "build",
-    kicker: "Follow the path",
-    title: "Read in order, then build one small piece",
-    body: "Starter paths group readings into short modules. Read two or three pieces in sequence, check them off locally in your browser, then cement the concept with a focused build exercise like a three-node Raft log.",
+    kicker: "Read, then build",
+    title: "Follow the path step by step",
+    body: "Each step has two or three readings and a small project to build.",
     stat: "9 paths",
     statLabel: "Read, then build",
     caption: "Step 03 · Hands-on retention",
@@ -64,11 +64,11 @@ const STEPS: {
   {
     id: "live",
     kicker: "Stay current",
-    title: "Check one quiet wire instead of fifty tabs",
-    body: "Once the foundations click, switch to Latest. brogo pulls hourly from 55 engineering blogs, research labs, independent writers and top daily papers, automatically tagged by field and depth.",
+    title: "Keep up in one place",
+    body: "The Latest page collects new posts from 55 engineering teams and labs, every hour.",
     stat: "55 teams",
     statLabel: "Tracked hourly",
-    caption: "Step 04 · The live wire",
+    caption: "Step 04 · Latest",
     windows: [
       { x: 8, y: 10, w: 26, h: 12, tone: "deep" },
       { x: 37, y: 30, w: 26, h: 12, tone: "verdi" },
@@ -96,7 +96,7 @@ export function HowItWorks() {
           <div className="border-b border-white/12 p-7 sm:p-12 lg:border-r lg:border-b-0">
             <Kicker inverted>How brogo works</Kicker>
             <h2 className="mt-6 font-serif text-[38px] font-normal leading-[1.04] tracking-[-0.03em] text-white sm:text-[48px]">
-              Four steps from picking a topic to knowing it cold.
+              Four simple steps.
             </h2>
 
             <ol className="mt-12">

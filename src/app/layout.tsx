@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: `%s · ${SITE_NAME}`,
   },
   description:
-    "The 133 papers and engineering posts that shaped modern software, 9 step-by-step starter paths, and an hourly feed from 55 engineering teams.",
+    "A free reading guide for software engineers: classic papers and engineering blogs, explained simply and put in order.",
 };
 
 export const viewport: Viewport = {

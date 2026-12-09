@@ -87,7 +87,7 @@ async function WireList() {
   if (!picks.length) {
     return (
       <p className="border-t border-line py-8 text-[15px] text-fg-2">
-        The wire is quiet for a moment. The {LIBRARY.length}-entry library is still right here while we retry.
+        Nothing new right now. Check back soon, or browse the {LIBRARY.length} readings in the library.
       </p>
     );
   }
@@ -161,7 +161,7 @@ function Cabinet() {
   return (
     <div>
       <div className="grid grid-cols-2 border-y border-dashed border-line font-mono text-[11px] tracking-[0.14em] text-fg-3 uppercase">
-        <span className="px-3 py-2.5">The catalog {"//"} 9 fields</span>
+        <span className="px-3 py-2.5">Browse by topic {"//"} {FIELDS.length} topics</span>
         <span className="border-l border-dashed border-line px-3 py-2.5 text-right sm:text-left">
           {LIBRARY.length} readings · {LIBRARY.filter((i) => i.essential).length} essential
         </span>
@@ -326,22 +326,22 @@ export default function Home() {
   const tiers = [
     {
       level: "beginner",
-      label: "First papers",
-      gain: "Read landmark CS papers without a PhD and build core mental models from scratch.",
+      label: "New to this",
+      gain: "Start with the classics, explained in plain words.",
       n: LIBRARY.filter((i) => i.level === "beginner").length,
       bar: "bg-verdi",
     },
     {
       level: "intermediate",
-      label: "System judgment",
-      gain: "Make sharper architecture tradeoffs by studying real scale write-ups and classic designs.",
+      label: "Building things",
+      gain: "Learn how real systems are designed and why.",
       n: LIBRARY.filter((i) => i.level === "intermediate").length,
       bar: "bg-[#3fb7b0]",
     },
     {
       level: "advanced",
-      label: "Research depth",
-      gain: "Work through dense primary papers and incident reports with key ideas mapped ahead of time.",
+      label: "Experienced",
+      gain: "Go deep on research papers and outage reports.",
       n: LIBRARY.filter((i) => i.level === "advanced").length,
       bar: "bg-[#012a30] outline outline-1 outline-[#aeeeda]/25",
     },
@@ -350,18 +350,18 @@ export default function Home() {
   const pillars = [
     {
       n: "01",
-      title: "Approachable before page one",
-      body: "Papers are written for peers, not newcomers. Every entry opens with plain-language context, why it matters, and key ideas so you never bounce off the abstract.",
+      title: "Explained simply",
+      body: "Every reading starts with a short summary and its key ideas.",
     },
     {
       n: "02",
-      title: "Order instead of a link dump",
-      body: "Reading lists usually hand you a hundred URLs and wish you luck. brogo sequences each field from gentlest introduction to foundational paper.",
+      title: "In the right order",
+      body: "Each topic goes from easiest to hardest, so you know what to read next.",
     },
     {
       n: "03",
-      title: "Built so the concepts stick",
-      body: "Skimming fades in a week. Starter modules pair every two or three readings with a small implementation project you can actually build.",
+      title: "Learn by building",
+      body: "Reading paths end each step with a small project to build.",
     },
   ];
 
@@ -375,32 +375,31 @@ export default function Home() {
 
           <div className="fade-in relative px-5 pt-20 text-center sm:pt-28">
             <h1 className="mx-auto max-w-[900px] font-serif text-[46px] font-normal leading-[0.98] tracking-[-0.04em] text-balance text-fg sm:text-[82px]">
-              Read what shaped engineering, without getting lost.
+              The best engineering reading, made easy.
             </h1>
             <p className="mx-auto mt-7 max-w-[58ch] text-[16.5px] leading-[1.6] text-fg-2">
-              The ideas that make you a stronger engineer live in landmark papers and real engineering blogs, not
-              short tutorials. brogo turns them into guided reading paths with plain-language explainers and build
-              exercises, plus one quiet hourly feed so you stay current.
+              brogo is a free reading guide for software engineers. We pick the classic papers and best engineering
+              blogs, explain each one in plain words, and put them in order.
             </p>
             <div className="mt-10 flex flex-col items-center gap-5">
               <a
                 href="#start"
                 className="btn-ink pressable hover-fade inline-flex h-[54px] min-w-[260px] items-center justify-center px-8 font-serif text-[17px] font-normal tracking-[-0.01em] hover:opacity-90"
               >
-                Build your reading path
+                Find your reading path
               </a>
               <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-                <a
-                  href="#why"
+                <Link
+                  href="/library"
                   className="hover-fade font-mono text-[11px] tracking-[0.12em] text-fg-2 uppercase underline decoration-line-strong underline-offset-4 hover:text-fg hover:decoration-fg"
                 >
-                  Why it was built
-                </a>
+                  Browse the library
+                </Link>
                 <a
                   href="#how"
                   className="hover-fade font-mono text-[11px] tracking-[0.12em] text-fg-2 uppercase underline decoration-line-strong underline-offset-4 hover:text-fg hover:decoration-fg"
                 >
-                  How brogo works
+                  How it works
                 </a>
               </div>
             </div>
@@ -421,22 +420,13 @@ export default function Home() {
         <div className="relative z-10 border-b border-dashed border-line">
           <div className="mx-auto grid max-w-[1296px] divide-y divide-dashed divide-line border-x border-dashed border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {[
-              [
-                "Plain words first",
-                `${LIBRARY.length} landmark papers and posts, each explained before you open the original.`,
-              ],
-              [
-                "Learn by building",
-                `${PATHS.length} ordered starter paths where every module ends in a working build project.`,
-              ],
-              [
-                "Signal, not noise",
-                `${SOURCES.length} engineering teams and labs distilled into one quiet hourly wire.`,
-              ],
+              ["Library", `${LIBRARY.length} must-read papers and posts, each with a plain-English summary.`],
+              ["Reading paths", `${PATHS.length} step-by-step paths, with a small project to build at each step.`],
+              ["Latest", `New posts from ${SOURCES.length} engineering teams and labs, in one feed, every hour.`],
             ].map(([title, desc], idx) => (
               <div key={title} className="px-6 py-8 sm:px-10 sm:py-10">
                 <p className="font-mono text-[10.5px] tracking-[0.14em] text-fg-3 uppercase tabular-nums">
-                  0{idx + 1} {"//"} What you get
+                  0{idx + 1} {"//"} Feature
                 </p>
                 <p className="mt-3 font-serif text-[28px] leading-[1.08] font-normal tracking-[-0.025em] text-fg sm:text-[32px]">
                   {title}
@@ -453,22 +443,17 @@ export default function Home() {
         <Frame className="pt-20 sm:pt-28">
           <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
             <div>
-              <Kicker>Why it was built</Kicker>
+              <Kicker>Why brogo</Kicker>
               <h2 className="mt-5 font-serif text-[38px] font-normal leading-[1.04] tracking-[-0.03em] text-fg sm:text-[50px]">
-                Tutorials expire. Primary sources are hard to enter.
+                Great reading is hard to find and hard to start.
               </h2>
             </div>
             <div className="space-y-4 text-[16px] leading-[1.65] text-fg-2 lg:pt-12">
               <p>
-                The concepts that genuinely level up your engineering judgment, like consensus, storage engines,
-                failure modes and transformers, rarely live in quick blog tutorials. They sit in decades-old research
-                papers written for specialists and deep architecture posts scattered across fifty company sites.
+                The best ideas in software live in research papers and company engineering blogs. Papers are dense,
+                and blogs are spread across dozens of sites.
               </p>
-              <p>
-                Beginners don&apos;t know what to read first, and experienced engineers don&apos;t have time to check
-                fifty tabs every week. We built brogo to solve both: a small, opinionated reading room that makes
-                classic writing approachable and filters new engineering posts down to what is worth your time.
-              </p>
+              <p>brogo picks what&apos;s worth reading, explains it simply, and shows you what to read next.</p>
             </div>
           </div>
 
@@ -499,13 +484,12 @@ export default function Home() {
           <div className="mx-auto max-w-[1160px] border border-white/10 bg-[#002d33]/30 p-7 sm:p-12">
             <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
               <div className="flex flex-col">
-                <Kicker inverted>What you gain</Kicker>
+                <Kicker inverted>For every level</Kicker>
                 <h2 className="mt-5 font-serif text-[38px] font-normal leading-[1.04] tracking-[-0.03em] text-white sm:text-[46px]">
-                  Durable mental models, at your depth.
+                  Start wherever you are.
                 </h2>
                 <p className="mt-5 max-w-[40ch] text-[15.5px] leading-relaxed text-white/75">
-                  Whether you have never finished a CS paper or you already design production systems, you walk away
-                  with first-principles understanding that outlasts any framework cycle.
+                  Pick your level and get readings that fit.
                 </p>
                 <div aria-hidden className="guilloche-dark mt-10 hidden min-h-[140px] flex-1 lg:block" />
               </div>
@@ -549,12 +533,11 @@ export default function Home() {
                   <svg viewBox="0 0 16 16" className="size-4 text-verdi" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
                     <path d="M3 1.5h7l3 3v10H3zM10 1.5v3h3M5.5 9l2 2 3.5-4" />
                   </svg>
-                  Knowledge that compounds
+                  Carefully chosen
                 </h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-white/75">
-                  Every entry earns its place through conference test-of-time awards (SIGOPS, VLDB, FOCS, NeurIPS),
-                  independent university syllabi like MIT 6.5840 and CMU 15-445, or years of candid architecture
-                  writing, so the hours you invest keep paying off years from now.
+                  Every pick has won an award, is taught at top universities, or is a respected engineering
+                  write-up.
                 </p>
               </div>
               <div>
@@ -563,11 +546,10 @@ export default function Home() {
                     <circle cx="8" cy="8" r="6.5" />
                     <path d="M8 4.5 11.5 8 8 11.5 4.5 8z" />
                   </svg>
-                  Private progress, zero friction
+                  Free and private
                 </h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-white/75">
-                  Bookmark readings for later, check off finished papers, and track every starter path right in your
-                  browser. No sign-up wall, no engagement algorithm, and no inbox noise.
+                  Save readings and track your progress in your browser. No account needed.
                 </p>
               </div>
             </div>
@@ -593,13 +575,12 @@ export default function Home() {
         <Frame className="py-20 sm:py-28">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
-              <Kicker>Inside the library · The canon</Kicker>
+              <Kicker>From the library</Kicker>
               <h2 className="mt-5 font-serif text-[38px] font-normal leading-[1.04] tracking-[-0.03em] text-fg sm:text-[50px]">
-                Nine landmark reads to see the bar.
+                Start with these classics.
               </h2>
               <p className="mt-4 max-w-[54ch] text-[15.5px] leading-relaxed text-fg-2">
-                Open any entry below to see how brogo breaks down a classic into plain words, key takeaways, and a
-                concrete build exercise.
+                Each one comes with a plain-English summary and its key ideas.
               </p>
             </div>
             <SectionLink href="/library?essential=true">All {essentials} essentials</SectionLink>
@@ -639,7 +620,7 @@ export default function Home() {
                         <span>{formatMinutes(i.minutes)}</span>
                       </span>
                       <span className="card-arrow inline-flex items-center gap-1.5 tracking-[0.1em] uppercase group-hover:translate-x-1 group-hover:text-fg">
-                        Read the explainer <ArrowRight className="size-3.5" />
+                        Read the summary <ArrowRight className="size-3.5" />
                       </span>
                     </div>
                   </div>
@@ -680,18 +661,17 @@ export default function Home() {
         <Frame className="pt-20 pb-28 sm:pt-28 sm:pb-36">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
-              <Kicker live>Stay current · refreshed hourly</Kicker>
+              <Kicker live>Latest · updated hourly</Kicker>
               <h2 className="mt-5 font-serif text-[38px] font-normal leading-[1.04] tracking-[-0.03em] text-fg sm:text-[50px]">
-                What {SOURCES.length} engineering teams
+                New from {SOURCES.length} top
                 <br />
-                shipped this week.
+                engineering teams.
               </h2>
               <p className="mt-6 max-w-[48ch] text-[16px] leading-[1.65] text-fg-2">
-                The library gives you timeless foundations; the live wire keeps you sharp without scrolling social
-                feeds or checking fifty blogs. Every new post and paper is tagged by field and depth automatically.
+                New posts and papers from top engineering blogs and research labs, all in one feed.
               </p>
               <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-                <SectionLink href="/latest">Open the live wire</SectionLink>
+                <SectionLink href="/latest">See all latest posts</SectionLink>
                 <SectionLink href="/sources">See all {SOURCES.length} sources</SectionLink>
               </div>
             </div>
@@ -742,24 +722,23 @@ export default function Home() {
           <div className="relative mx-auto mt-6 max-w-[840px] border border-line bg-surface shadow-[0_30px_60px_-30px_rgba(4,18,20,0.5)]">
             <div className="m-3 border border-dashed border-line px-6 pt-14 pb-10 text-center sm:px-14 sm:pt-20">
               <h2 className="font-serif text-[40px] font-normal leading-[1.02] tracking-[-0.035em] text-fg sm:text-[58px]">
-                Start your first path today.
+                Start reading today.
               </h2>
               <p className="mx-auto mt-5 max-w-[48ch] text-[16px] leading-relaxed text-fg-2">
-                Pick a field, read the plain-language brief first, and build one small project per module. Free,
-                private, and saved right in your browser.
+                Free. No sign-up. Your progress is saved in your browser.
               </p>
               <div className="mt-9 flex flex-col items-center gap-4">
                 <a
                   href="#start"
                   className="btn-ink pressable hover-fade inline-flex h-[54px] min-w-[260px] items-center justify-center px-8 font-serif text-[17px] font-normal hover:opacity-90"
                 >
-                  Build your reading path
+                  Find your reading path
                 </a>
                 <Link
                   href="/about"
                   className="hover-fade font-mono text-[11px] tracking-[0.12em] text-fg-2 uppercase underline decoration-line-strong underline-offset-4 hover:text-fg hover:decoration-fg"
                 >
-                  Read how we choose entries
+                  How we choose readings
                 </Link>
               </div>
             </div>

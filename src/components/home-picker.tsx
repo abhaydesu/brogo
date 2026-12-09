@@ -104,14 +104,13 @@ export function HomePicker() {
     <section id="start" className="paper-grain scroll-mt-16">
       <div className="relative z-10 mx-auto max-w-[1296px] border-x border-dashed border-line px-5 py-20 sm:px-10 sm:py-28">
         <div className="mx-auto max-w-[1160px]">
-          <Kicker>Try step 01 now</Kicker>
+          <Kicker>Try it</Kicker>
           <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,44ch)] lg:items-end">
             <h2 className="font-serif text-[38px] font-normal leading-[1.04] tracking-[-0.03em] text-fg sm:text-[50px]">
-              See your reading path in ten seconds.
+              Find your reading path.
             </h2>
             <p className="text-[15.5px] leading-relaxed text-fg-2">
-              Pick your experience level and a field below. Your starter modules and first four readings update live on
-              the right, ready to bookmark or open.
+              Choose your level and a topic. Your path updates instantly.
             </p>
           </div>
 
