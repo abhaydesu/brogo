@@ -1,0 +1,82 @@
+[
+  {
+    "family": "Archivo",
+    "id": "archivo",
+    "weight": 600,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "archivo-600.ttf",
+    "woff2": "archivo-600.woff2"
+  },
+  {
+    "family": "Archivo",
+    "id": "archivo",
+    "weight": 700,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "archivo-700.ttf",
+    "woff2": "archivo-700.woff2"
+  },
+  {
+    "family": "Archivo",
+    "id": "archivo",
+    "weight": 800,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "archivo-800.ttf",
+    "woff2": "archivo-800.woff2"
+  },
+  {
+    "family": "IBM Plex Sans",
+    "id": "ibm-plex-sans",
+    "weight": 400,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "ibm-plex-sans-400.ttf",
+    "woff2": "ibm-plex-sans-400.woff2"
+  },
+  {
+    "family": "IBM Plex Sans",
+    "id": "ibm-plex-sans",
+    "weight": 500,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "ibm-plex-sans-500.ttf",
+    "woff2": "ibm-plex-sans-500.woff2"
+  },
+  {
+    "family": "IBM Plex Sans",
+    "id": "ibm-plex-sans",
+    "weight": 600,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "ibm-plex-sans-600.ttf",
+    "woff2": "ibm-plex-sans-600.woff2"
+  },
+  {
+    "family": "IBM Plex Mono",
+    "id": "ibm-plex-mono",
+    "weight": 400,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "ibm-plex-mono-400.ttf",
+    "woff2": "ibm-plex-mono-400.woff2"
+  },
+  {
+    "family": "IBM Plex Mono",
+    "id": "ibm-plex-mono",
+    "weight": 500,
+    "style": "normal",
+    "licence": "OFL-1.1",
+    "source": "https://github.com/google/fonts",
+    "ttf": "ibm-plex-mono-500.ttf",
+    "woff2": "ibm-plex-mono-500.woff2"
+  }
+]

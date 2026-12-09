@@ -1,0 +1,338 @@
+{
+  "name": "brogo",
+  "descriptor": "Engineering reading guide and live technical digest",
+  "place": "Online",
+  "lang": "en",
+  "strategy": {
+    "audience": "Software engineers who want to read the papers and engineering blogs that built modern systems, from first-year developers looking for where to start to senior engineers tracking 55 teams without checking fifty tabs.",
+    "category": "engineering reading guide",
+    "competitors": [
+      {
+        "name": "Hacker News",
+        "colour": "#ff6600",
+        "look": "Signal orange top bar on beige-grey, dense Verdana link firehose with no reading order or summaries.",
+        "source": "https://news.ycombinator.com"
+      },
+      {
+        "name": "daily.dev",
+        "colour": "#ce3df3",
+        "look": "Neon magenta accent on dark charcoal card grids, gamified developer news feed built for volume.",
+        "source": "https://daily.dev"
+      },
+      {
+        "name": "arXiv",
+        "colour": "#c62828",
+        "look": "Cornell crimson banner on plain academic white, raw unedited preprints with no beginner entry point.",
+        "source": "https://arxiv.org"
+      },
+      {
+        "name": "TLDR",
+        "colour": "#5d60f6",
+        "look": "Indigo newsletter brand on white, brief daily headline summaries with no canon or build projects.",
+        "source": "https://tldr.tech"
+      },
+      {
+        "name": "Hugging Face Daily Papers",
+        "colour": "#ffd21e",
+        "look": "Bright yellow badges on white, community-upvoted AI preprints limited to machine learning.",
+        "source": "https://huggingface.co/papers"
+      },
+      {
+        "name": "Papers We Love",
+        "colour": "#003366",
+        "look": "Academic navy on white, meetup chapters and a raw repository list with no live blog feed or starter paths.",
+        "source": "https://paperswelove.org"
+      }
+    ],
+    "onliness": "The only engineering reading guide that pairs 133 plain-language classic papers and posts with 9 build-as-you-go starter paths and an hourly feed from 55 engineering teams, with no account required.",
+    "idea": "What lasted, in order, beside what shipped today.",
+    "personality": [
+      "Opinionated, not elitist",
+      "Structured, not academic",
+      "Current, not noisy"
+    ],
+    "proof": [
+      "133 hand-picked papers, engineering blogs and talks across 9 fields, with 30 marked essential (src/lib/library.ts)",
+      "9 starter paths structured as read, build, go deeper, with local browser progress and no sign-up (src/lib/paths.ts)",
+      "Hourly live feed from 55 engineering blogs, research labs, independent writers, Hugging Face Daily Papers and arXiv (src/lib/sources.ts)",
+      "Selection grounded in conference test-of-time awards (FOCS, SIGOPS, VLDB, NeurIPS) and university syllabi (MIT 6.5840, CMU 15-445, Stanford CS336) (src/app/about/page.tsx)"
+    ],
+    "promise": "You know what to read first, why it matters, and what to build next."
+  },
+  "logo": {
+    "type": "wordmark+monogram",
+    "idea": "A bookmark ribbon threaded through the b: the place you stopped reading, kept for you. The stem of the b drops below the baseline as an oxide ribbon.",
+    "symbolIdea": "The ribbon b alone, cut heavier (Source Serif 4, wght 640) so the counter and ribbon hold at 16px. On a Cyanotype tile it is the favicon.",
+    "custom": "Source Serif 4 at display optical size (opsz 60, wght 400), outlined, tracked -18 units, with a 65-unit oxide ribbon behind the b stem ending in a 62-unit swallowtail notch.",
+    "files": {
+      "primary": "logo/primary.svg",
+      "mono": "logo/mono.svg",
+      "reversed": "logo/reversed.svg",
+      "favicon": "logo/favicon.svg",
+      "symbol": "logo/symbol.svg"
+    },
+    "clearspace": "the height of the lowercase o on every side",
+    "minSize": 72,
+    "never": [
+      "recolour the ribbon anything but Oxide (or ink in the one-colour mono version)",
+      "remove the ribbon or move it off the b",
+      "stretch, slant or outline the lockup",
+      "set the name as live text instead of the outlined SVG"
+    ]
+  },
+  "colour": {
+    "palette": [
+      {
+        "name": "Cyanotype",
+        "hex": "#007582",
+        "role": "brand",
+        "share": 22,
+        "use": "brand plates, active paths, primary buttons, favicon ground"
+      },
+      {
+        "name": "Carbon",
+        "hex": "#041214",
+        "role": "ink",
+        "share": 22,
+        "use": "headlines, body copy, dark mode canvas, duotone shadows"
+      },
+      {
+        "name": "Drafting Paper",
+        "hex": "#f1f7f8",
+        "role": "ground",
+        "share": 44,
+        "use": "reading pages, light cards, reversed type on dark grounds"
+      },
+      {
+        "name": "Verdi",
+        "hex": "#aeeeda",
+        "role": "accent",
+        "share": 6,
+        "use": "colour windows over plates, dark mode highlights, active path accents"
+      },
+      {
+        "name": "Deep Teal",
+        "hex": "#002d33",
+        "role": "support",
+        "share": 4,
+        "use": "dark secondary surfaces, technical metadata blocks, duotone midtones"
+      },
+      {
+        "name": "Oxide",
+        "hex": "#9d4c42",
+        "role": "accent",
+        "share": 2,
+        "use": "essential paper stamps, live feed markers, small editorial callouts"
+      }
+    ],
+    "pairs": [
+      {
+        "fg": "#041214",
+        "bg": "#f1f7f8",
+        "use": "text"
+      },
+      {
+        "fg": "#f1f7f8",
+        "bg": "#041214",
+        "use": "text"
+      },
+      {
+        "fg": "#f1f7f8",
+        "bg": "#007582",
+        "use": "text"
+      },
+      {
+        "fg": "#007582",
+        "bg": "#f1f7f8",
+        "use": "text"
+      },
+      {
+        "fg": "#041214",
+        "bg": "#aeeeda",
+        "use": "text"
+      },
+      {
+        "fg": "#aeeeda",
+        "bg": "#041214",
+        "use": "text"
+      },
+      {
+        "fg": "#f1f7f8",
+        "bg": "#002d33",
+        "use": "text"
+      },
+      {
+        "fg": "#f1f7f8",
+        "bg": "#9d4c42",
+        "use": "text"
+      }
+    ]
+  },
+  "type": {
+    "display": {
+      "family": "Archivo",
+      "weight": 800,
+      "licence": "OFL-1.1",
+      "files": [
+        "fonts/archivo-600.ttf",
+        "fonts/archivo-700.ttf",
+        "fonts/archivo-800.ttf"
+      ],
+      "why": "Sturdy engineered grotesque with heavy geometric bowls in b, r, o and g that carry the 45-degree chamfer cleanly."
+    },
+    "text": {
+      "family": "IBM Plex Sans",
+      "weight": 400,
+      "licence": "OFL-1.1",
+      "files": [
+        "fonts/ibm-plex-sans-400.ttf",
+        "fonts/ibm-plex-sans-500.ttf",
+        "fonts/ibm-plex-sans-600.ttf"
+      ]
+    },
+    "accent": {
+      "family": "IBM Plex Mono",
+      "weight": 500,
+      "licence": "OFL-1.1",
+      "files": [
+        "fonts/ibm-plex-mono-400.ttf",
+        "fonts/ibm-plex-mono-500.ttf"
+      ]
+    }
+  },
+  "element": {
+    "name": "The Dog-Ear Cut",
+    "what": "A 45-degree chamfer sliced off the top-right corner of featured reading cards, starter path plates and index stamps, paired with a monospace call number.",
+    "rule": "Use one 45-degree top-right chamfer per featured plate (12 to 24 px), paired with a monospace call number like 01 / 1978. Never round the cut corner, never apply it to plain body paragraphs, and never chamfer more than one corner.",
+    "file": "element/folio-cut.png"
+  },
+  "voice": {
+    "tagline": "Read what shaped engineering.",
+    "principles": [
+      {
+        "we": "Opinionated",
+        "not": "Elitist",
+        "example": "133 papers and posts worth reading, each explained in plain English before you open the PDF."
+      },
+      {
+        "we": "Structured",
+        "not": "Academic",
+        "example": "Read two papers in order, build a small Raft log to make it stick, then go deeper."
+      },
+      {
+        "we": "Current",
+        "not": "Noisy",
+        "example": "55 engineering teams and research labs, checked every hour. No upvotes, no hot takes."
+      }
+    ],
+    "lines": {
+      "headline": "Read what shaped engineering. Keep up with what's next.",
+      "about": "brogo pairs 133 classic papers and engineering posts with 9 build-as-you-go starter paths and an hourly feed from 55 teams. Everything is saved in your browser, with no account required.",
+      "button": "Find where to start",
+      "empty": "Nothing saved yet. Mark a paper as read or bookmark it for later and it stays right here.",
+      "error": "The live feed is taking a breather. The 133-entry library is still right here while we retry."
+    },
+    "words": {
+      "use": [
+        "reading order",
+        "plain language",
+        "test of time",
+        "build exercise",
+        "starter path",
+        "no firehose"
+      ],
+      "never": [
+        "curated",
+        "firehose of content",
+        "seamless",
+        "elevate",
+        "solutions",
+        "unlock",
+        "journey",
+        "10x engineer"
+      ]
+    }
+  },
+  "imagery": {
+    "idea": "Public-domain architectural elevations and urban growth diagrams treated in Carbon and Cyanotype duotone, overlaid with sharp colour windows from the palette.",
+    "rule": "Treat every archival plate in Carbon (#041214), Cyanotype (#007582) and Drafting Paper (#f1f7f8) with subtle print grain (0.18 to 0.22), then place one to three crisp rectangular colour windows aligned to the underlying structural grid.",
+    "ramps": [
+      "deep",
+      "mist"
+    ],
+    "sources": [
+      {
+        "title": "Rookery Building, Chicago, Illinois, LaSalle Street Elevation",
+        "credit": "Rookery Building, Chicago, Illinois, LaSalle Street Elevation, Burnham and Root, 1885/87. The Art Institute of Chicago, public domain (CC0).",
+        "url": "https://www.artic.edu/artworks/144340",
+        "licence": "CC0"
+      },
+      {
+        "title": "Plan of Chicago, Chicago, Illinois, Diagram Showing City Growth",
+        "credit": "Plan of Chicago, Chicago, Illinois, Diagram Showing City Growth, Daniel Hudson Burnham, 1909. The Art Institute of Chicago, public domain (CC0).",
+        "url": "https://www.artic.edu/artworks/196347",
+        "licence": "CC0"
+      }
+    ]
+  },
+  "visuals": [
+    {
+      "name": "Growth Diagram Plate",
+      "file": "tiles/topology-plate.png"
+    },
+    {
+      "name": "Archival Elevation Plate",
+      "file": "tiles/key-visual.png"
+    },
+    {
+      "name": "Folio Grid Pattern",
+      "file": "tiles/pattern.png"
+    }
+  ],
+  "applications": [
+    {
+      "name": "Website Hero",
+      "file": "tiles/app-hero.html"
+    },
+    {
+      "name": "Canon Broadsheet",
+      "file": "tiles/app-poster.html"
+    },
+    {
+      "name": "Mobile Paper View",
+      "file": "tiles/app-mobile.html"
+    },
+    {
+      "name": "Social Profile",
+      "file": "tiles/app-social.html"
+    }
+  ],
+  "board": {
+    "columns": 3,
+    "mat": "#181e20",
+    "tiles": [
+      "lockup",
+      "visual0",
+      "symbol",
+      "app0",
+      "app1",
+      "app2",
+      "element",
+      "app3",
+      "palette"
+    ]
+  },
+  "review": {
+    "blind": {
+      "asked": "What kind of business is this? Who is it for? Three words for its character. What would you expect to pay, compared with its competitors? What is the one thing you remember? Does anything look generic or machine-made?",
+      "answers": "Round 1 matched business, audience and character ('Archival, structured, pragmatic') and remembered the cyanotype blueprint palette, but flagged that the initial split-spine mark read like 'lo' at small sizes and that Tile 7 carried self-explaining meta copy. After redrawing the mark as Stacked Dog-Ear Folios and replacing Tile 7 with lived-in reading slips, Round 2 matched business (engineering reading guide pairing classic CS papers, paths, build projects and team blogs), audience (self-directed software engineers), character ('Architectural, methodical, studious'), and remembered the cyanotype drafting aesthetic, chamfered card corners, and teal/Verdi/Oxide palette. Round 2 noted the same map repeated across tiles (fixed by alternating both archival plates) and that the twin-sheet icon sits close to a document-stack metaphor while the name 'brogo' is kept from the existing product.",
+      "matched": true
+    },
+    "accepted": []
+  },
+  "assumed": [
+    "Kept the existing lowercase name 'brogo' and sharpened the app's existing twin-page icon motif into the Stepped Folio b symbol.",
+    "Chose Cyanotype (#007582) after measuring all six real competitors' brand hues so brogo owns the open cyan/teal space.",
+    "Paired Archivo (display), IBM Plex Sans (reading/UI) and IBM Plex Mono (call numbers), all under OFL-1.1."
+  ]
+}

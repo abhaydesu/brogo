@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Archivo"; font-weight: 700; src: url("../fonts/archivo-700.ttf"); }
+  @font-face { font-family: "Archivo"; font-weight: 800; src: url("../fonts/archivo-800.ttf"); }
+  @font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url("../fonts/ibm-plex-sans-400.ttf"); }
+  @font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url("../fonts/ibm-plex-sans-500.ttf"); }
+  @font-face { font-family: "IBM Plex Mono"; font-weight: 500; src: url("../fonts/ibm-plex-mono-500.ttf"); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    width: 1600px;
+    height: 900px;
+    overflow: hidden;
+    background: #aeeeda;
+    color: #041214;
+    font-family: "IBM Plex Sans", sans-serif;
+    display: grid;
+    grid-template-columns: 740px 860px;
+    position: relative;
+  }
+  .left {
+    padding: 76px 64px 76px 84px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .logo { height: 42px; width: auto; display: block; align-self: flex-start; }
+  .eyebrow {
+    font: 500 14px/1 "IBM Plex Mono", monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #005e69;
+  }
+  h1 {
+    margin: 20px 0 0;
+    font: 800 84px/0.95 "Archivo", sans-serif;
+    letter-spacing: -0.03em;
+    color: #041214;
+  }
+  .desc {
+    margin: 26px 0 0;
+    font-size: 22px;
+    line-height: 1.5;
+    color: #0f363a;
+    max-width: 30ch;
+  }
+  .passes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    border-top: 2px solid #041214;
+    padding-top: 22px;
+  }
+  .pass {
+    font: 500 13px/1.4 "IBM Plex Mono", monospace;
+    text-transform: uppercase;
+    color: #041214;
+  }
+  .pass b { display: block; font-size: 16px; margin-bottom: 4px; color: #005e69; }
+  .right {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-top: 56px;
+  }
+  .phone {
+    width: 580px;
+    height: 844px;
+    background: #041214;
+    padding: 18px 18px 0 18px;
+    border-radius: 44px 44px 0 0;
+  }
+  .screen {
+    width: 100%;
+    height: 100%;
+    background: #f1f7f8;
+    border-radius: 30px 30px 0 0;
+    overflow: hidden;
+    padding: 36px 38px;
+    display: flex;
+    flex-direction: column;
+  }
+  .p-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1.5px solid #cde0e3;
+  }
+  .p-top img { height: 24px; width: auto; }
+  .p-top span {
+    font: 500 13px/1 "IBM Plex Mono", monospace;
+    color: #007582;
+    letter-spacing: 0.08em;
+  }
+  .p-tags {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 500 13px/1 "IBM Plex Mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #005e69;
+  }
+  .p-tags .ox {
+    background: #9d4c42;
+    color: #f1f7f8;
+    padding: 6px 10px;
+  }
+  .p-title {
+    margin: 20px 0 0;
+    font: 800 38px/1.05 "Archivo", sans-serif;
+    letter-spacing: -0.025em;
+    color: #041214;
+  }
+  .p-author {
+    margin: 14px 0 0;
+    font-size: 16px;
+    color: #36575c;
+  }
+  .why-box {
+    margin-top: 28px;
+    background: #007582;
+    color: #f1f7f8;
+    padding: 26px 28px;
+    clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+  }
+  .why-box .k {
+    font: 500 12px/1 "IBM Plex Mono", monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #aeeeda;
+  }
+  .why-box p {
+    margin: 12px 0 0;
+    font-size: 18px;
+    line-height: 1.48;
+  }
+  .build-box {
+    margin-top: 18px;
+    background: #041214;
+    color: #f1f7f8;
+    padding: 22px 26px;
+  }
+  .build-box .k {
+    font: 500 12px/1 "IBM Plex Mono", monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #aeeeda;
+  }
+  .build-box p {
+    margin: 10px 0 0;
+    font-size: 16px;
+    line-height: 1.45;
+    color: #d0e5e8;
+  }
+  .p-actions {
+    margin-top: auto;
+    padding: 20px 0 28px;
+    display: flex;
+    gap: 12px;
+  }
+  .p-btn {
+    flex: 1;
+    text-align: center;
+    padding: 16px;
+    font: 700 15px/1 "Archivo", sans-serif;
+    background: #041214;
+    color: #f1f7f8;
+  }
+  .p-btn.alt {
+    background: #f1f7f8;
+    color: #041214;
+    border: 1.5px solid #041214;
+  }
+</style>
+</head>
+<body>
+  <div class="left">
+    <img class="logo" src="../logo/mono.svg" alt="brogo">
+    <div>
+      <div class="eyebrow">Every paper explained</div>
+      <h1>Read in three passes.</h1>
+      <p class="desc">Plain-language summaries, why each paper lasted, key takeaways, and a small build project to test the idea in code.</p>
+    </div>
+    <div class="passes">
+      <div class="pass"><b>01 · 10 min</b>Structure &amp; scope</div>
+      <div class="pass"><b>02 · 1 hr</b>Diagrams &amp; core</div>
+      <div class="pass"><b>03 · Build</b>Code the idea</div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="phone">
+      <div class="screen">
+        <div class="p-top">
+          <img src="../logo/primary.svg" alt="brogo">
+          <span>LIBRARY / 01</span>
+        </div>
+        <div class="p-tags">
+          <span class="ox">Essential</span>
+          <span>1978 · Paper · 35 min</span>
+        </div>
+        <h2 class="p-title">Time, Clocks, and the Ordering of Events</h2>
+        <div class="p-author">Leslie Lamport · Communications of the ACM</div>
+        <div class="why-box">
+          <div class="k">Why it matters</div>
+          <p>Every distributed database and consensus log starts from one fact: two machines never agree on wall-clock time.</p>
+        </div>
+        <div class="build-box">
+          <div class="k">Build exercise · Pass 03</div>
+          <p>Implement Lamport logical clocks across three simulated nodes and verify causal ordering under message delay.</p>
+        </div>
+        <div class="p-actions">
+          <div class="p-btn">Mark as read</div>
+          <div class="p-btn alt">Save for later</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
