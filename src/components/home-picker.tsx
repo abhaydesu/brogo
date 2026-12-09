@@ -7,6 +7,7 @@ import { usePrefs } from "@/lib/store";
 import { FIELDS, fieldById, type FieldId, type Level } from "@/lib/taxonomy";
 import { Plate } from "./art";
 import { Kicker, formatMinutes } from "./bits";
+import { Dropdown, type DropdownOption } from "./dropdown";
 import { ArrowRight } from "./icons";
 import { PathProgress } from "./path-progress";
 
@@ -22,40 +23,62 @@ function InlineSelect<T extends string>({
   value,
   options,
   onChange,
+  numbered = false,
 }: {
   label: string;
   value: T;
-  options: { id: T; label: string }[];
+  options: DropdownOption<T>[];
   onChange: (v: T) => void;
+  numbered?: boolean;
 }) {
-  const current = options.find((o) => o.id === value)?.label ?? "";
-  const cut = current.lastIndexOf(" ");
-  const head = cut > 0 ? current.slice(0, cut) : "";
-  const tail = cut > 0 ? current.slice(cut + 1) : current;
   return (
-    <label className="group relative inline cursor-pointer has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-4 has-[select:focus-visible]:outline-accent">
-      <span className="hover-fade text-accent underline decoration-accent/50 decoration-1 underline-offset-[7px] group-hover:decoration-accent">
-        {head ? `${head} ` : ""}
-        <span className="whitespace-nowrap">
-          {tail}
-          <svg aria-hidden width="13" height="13" viewBox="0 0 10 10" className="ml-1 inline align-middle text-accent">
-            <path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
-          </svg>
-        </span>
-      </span>
-      <select
-        aria-label={label}
-        value={value}
-        onChange={(e) => onChange(e.target.value as T)}
-        className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
-      >
-        {options.map((o) => (
-          <option key={o.id} value={o.id}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    </label>
+    <Dropdown
+      label={label}
+      value={value}
+      options={options}
+      onChange={onChange}
+      variant="editorial"
+      numbered={numbered}
+      minMenuWidth={280}
+      renderTrigger={({ open, current, ref, onClick, onKeyDown, ...aria }) => {
+        const text = current?.label ?? "";
+        const cut = text.lastIndexOf(" ");
+        const head = cut > 0 ? text.slice(0, cut) : "";
+        const tail = cut > 0 ? text.slice(cut + 1) : text;
+        return (
+          <button
+            ref={ref}
+            type="button"
+            onClick={onClick}
+            onKeyDown={onKeyDown}
+            {...aria}
+            className="group relative inline cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            <span
+              className={`hover-fade text-accent underline decoration-1 underline-offset-[7px] ${
+                open ? "decoration-accent" : "decoration-accent/50 group-hover:decoration-accent"
+              }`}
+            >
+              {head ? `${head} ` : ""}
+              <span className="whitespace-nowrap">
+                {tail}
+                <svg
+                  aria-hidden
+                  width="13"
+                  height="13"
+                  viewBox="0 0 10 10"
+                  className={`ml-1 inline align-middle text-accent transition-transform duration-150 ease-[var(--ease-out)] ${
+                    open ? "rotate-180" : ""
+                  }`}
+                >
+                  <path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+                </svg>
+              </span>
+            </span>
+          </button>
+        );
+      }}
+    />
   );
 }
 
@@ -81,10 +104,16 @@ export function HomePicker() {
     <section id="start" className="paper-grain scroll-mt-16">
       <div className="relative z-10 mx-auto max-w-[1296px] border-x border-dashed border-line px-5 py-20 sm:px-10 sm:py-28">
         <div className="mx-auto max-w-[1160px]">
-          <Kicker>Start here</Kicker>
-          <h2 className="mt-5 font-serif text-[38px] font-normal leading-[1.04] tracking-[-0.03em] text-fg sm:text-[50px]">
-            Your first reading list, in order.
-          </h2>
+          <Kicker>Try step 01 now</Kicker>
+          <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,44ch)] lg:items-end">
+            <h2 className="font-serif text-[38px] font-normal leading-[1.04] tracking-[-0.03em] text-fg sm:text-[50px]">
+              See your reading path in ten seconds.
+            </h2>
+            <p className="text-[15.5px] leading-relaxed text-fg-2">
+              Pick your experience level and a field below. Your starter modules and first four readings update live on
+              the right, ready to bookmark or open.
+            </p>
+          </div>
 
           <div className="mt-12 border border-line">
             <div className="grid lg:grid-cols-2">
@@ -98,15 +127,21 @@ export function HomePicker() {
                     <InlineSelect
                       label="Your experience"
                       value={level}
-                      options={LEVEL_PHRASE}
+                      options={LEVEL_PHRASE.map((l) => ({ id: l.id, label: l.label }))}
                       onChange={(v) => setPrefs({ level: v })}
+                      numbered
                     />{" "}
                     and I want to learn{" "}
                     <InlineSelect
                       label="Field"
                       value={field}
-                      options={FIELDS.map((f) => ({ id: f.id, label: f.name }))}
+                      options={FIELDS.map((f) => ({
+                        id: f.id,
+                        label: f.name,
+                        meta: LIBRARY.filter((i) => i.fields.includes(f.id)).length,
+                      }))}
                       onChange={(v) => setPrefs({ field: v })}
+                      numbered
                     />
                     .
                   </p>

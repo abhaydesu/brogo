@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Dropdown } from "./dropdown";
 import { SearchIcon, XIcon } from "./icons";
 
 export type Option<T extends string> = { id: T; label: string; count?: number };
@@ -91,23 +92,39 @@ export function Select<T extends string>({
   onChange: (v: T) => void;
 }) {
   return (
-    <label className="relative inline-flex h-9 items-center">
-      <span className="sr-only">{label}</span>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value as T)}
-        className="hover-fade h-9 cursor-pointer appearance-none border border-dashed border-line bg-surface pr-8 pl-3 text-[13px] text-fg hover:border-fg"
-      >
-        {options.map((o) => (
-          <option key={o.id} value={o.id}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-      <svg aria-hidden width="10" height="10" viewBox="0 0 10 10" className="pointer-events-none absolute right-2.5 text-fg-3">
-        <path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
-      </svg>
-    </label>
+    <Dropdown
+      label={label}
+      value={value}
+      options={options.map((o) => ({ id: o.id, label: o.label, meta: o.count }))}
+      onChange={onChange}
+      variant="compact"
+      minMenuWidth={220}
+      renderTrigger={({ open, current, ref, onClick, onKeyDown, ...aria }) => (
+        <button
+          ref={ref}
+          type="button"
+          onClick={onClick}
+          onKeyDown={onKeyDown}
+          {...aria}
+          className={`pressable hover-fade inline-flex h-9 cursor-pointer items-center gap-2.5 border border-dashed bg-surface pr-2.5 pl-3 text-[13px] text-fg ${
+            open ? "border-fg bg-surface-2/60" : "border-line hover:border-fg"
+          }`}
+        >
+          <span className="truncate">{current?.label}</span>
+          <svg
+            aria-hidden
+            width="10"
+            height="10"
+            viewBox="0 0 10 10"
+            className={`shrink-0 text-fg-3 transition-transform duration-150 ease-[var(--ease-out)] ${
+              open ? "rotate-180 text-fg" : ""
+            }`}
+          >
+            <path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+          </svg>
+        </button>
+      )}
+    />
   );
 }
 

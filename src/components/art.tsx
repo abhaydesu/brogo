@@ -137,8 +137,8 @@ export function MetaRow({ inverted = false, className = "" }: { inverted?: boole
       className={`flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[9.5px] uppercase tracking-[0.12em] ${muted} ${className}`}
     >
       <div>
-        <p>Process</p>
-        <p className={`mt-0.5 ${strong}`}>Selected → Explained → Ordered → Built</p>
+        <p>Workflow</p>
+        <p className={`mt-0.5 ${strong}`}>Pick a field → Read brief → Build → Keep up</p>
       </div>
       <div className={`border border-dashed px-3 py-1.5 ${line}`}>
         <p>BG-2026-001 {"//"} Edition</p>
