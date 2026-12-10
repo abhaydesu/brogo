@@ -15,12 +15,12 @@ const PLATE_SRC: Record<PlateName, string> = {
 };
 
 const TONE: Record<Tone, { bg: string; o: number; blend?: CSSProperties["mixBlendMode"] }> = {
-  carbon: { bg: "#041214", o: 0.78, blend: "multiply" },
-  deep: { bg: "#002d33", o: 0.82, blend: "multiply" },
-  cyan: { bg: "#007582", o: 0.7, blend: "multiply" },
-  verdi: { bg: "#aeeeda", o: 0.58 },
-  paper: { bg: "#d8fbf3", o: 0.88 },
-  oxide: { bg: "#9d4c42", o: 0.96 },
+  carbon: { bg: "#0b1221", o: 0.78, blend: "multiply" },
+  deep: { bg: "#152a4f", o: 0.82, blend: "multiply" },
+  cyan: { bg: "#2a4f8c", o: 0.7, blend: "multiply" },
+  verdi: { bg: "#f2c45a", o: 0.58 },
+  paper: { bg: "#fbf2dc", o: 0.88 },
+  oxide: { bg: "#b4462f", o: 0.96 },
 };
 
 export function windowStyle(w: Win): CSSProperties {
@@ -83,13 +83,13 @@ function rng(seed: number) {
 type Run = { a: string; b: string; share: number };
 
 export const BRAND_RUNS: Run[] = [
-  { a: "#007582", b: "#5fb9bf", share: 22 },
-  { a: "#2f7a52", b: "#7fd8c8", share: 17 },
-  { a: "#6a7f83", b: "#b4c6c8", share: 21 },
-  { a: "#aeeeda", b: "#e6fbf4", share: 5 },
-  { a: "#0e9aa3", b: "#6fd3c8", share: 7 },
-  { a: "#9d4c42", b: "#d39a8f", share: 4 },
-  { a: "#0b5a63", b: "#3f8f97", share: 24 },
+  { a: "#2a4f8c", b: "#8ba3cf", share: 22 },
+  { a: "#b98a2c", b: "#e9b443", share: 17 },
+  { a: "#7e7968", b: "#cbc2aa", share: 21 },
+  { a: "#f2c45a", b: "#fbefcd", share: 5 },
+  { a: "#3d66ad", b: "#f0c45e", share: 7 },
+  { a: "#b4462f", b: "#e3a08d", share: 4 },
+  { a: "#22427a", b: "#5274ad", share: 24 },
 ];
 
 export function Barcode({

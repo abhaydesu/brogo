@@ -5,7 +5,7 @@
  * (OFL) at display optical size.
  */
 
-const RIBBON_COLOR = "#9d4c42";
+const RIBBON_COLOR = "#b4462f";
 
 /** [x offset, path] per letter of "brogo" (font units, y down, baseline 0). */
 const WORD: [string, string][] = [
@@ -71,7 +71,7 @@ export function BrandWordmark({
 
 export function BrandLogo({ className = "", inverted = false }: { className?: string; inverted?: boolean }) {
   return (
-    <span className={`inline-flex select-none ${inverted ? "text-[#f1f7f8]" : "text-fg"} ${className}`}>
+    <span className={`inline-flex select-none ${inverted ? "text-[#f5f1e6]" : "text-fg"} ${className}`}>
       <BrandWordmark className="h-[40px] w-auto translate-y-[6px]" />
     </span>
   );

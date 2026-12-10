@@ -30,7 +30,7 @@ export function PathProgress({
       </div>
       <div className={`mt-2 h-[3px] overflow-hidden ${inverted ? "bg-white/20" : "bg-surface-3"}`}>
         <div
-          className={`progress-fill h-full ${inverted ? "bg-[#aeeeda]" : "bg-accent-bright"}`}
+          className={`progress-fill h-full ${inverted ? "bg-[#f2c45a]" : "bg-accent-bright"}`}
           style={{ transform: `scaleX(${pct})` }}
         />
       </div>

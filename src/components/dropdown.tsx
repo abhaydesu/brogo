@@ -222,7 +222,7 @@ export function Dropdown<T extends string>({
                 minWidth: pos.minWidth,
                 maxWidth: "min(360px, calc(100vw - 24px))",
               }}
-              className={`popover-in z-[70] border border-line-strong bg-surface text-fg shadow-[0_22px_48px_-14px_rgba(4,18,20,0.3)] dark:shadow-[0_24px_56px_-12px_rgba(0,0,0,0.82)] ${
+              className={`popover-in z-[70] border border-line-strong bg-surface text-fg shadow-[0_22px_48px_-14px_rgba(11,18,33,0.3)] dark:shadow-[0_24px_56px_-12px_rgba(0,0,0,0.82)] ${
                 pos.placement === "top" ? "origin-bottom" : "origin-top"
               }`}
             >
@@ -287,7 +287,7 @@ export function Dropdown<T extends string>({
                             aria-hidden
                             className={`inline-flex size-4 items-center justify-center border ${
                               selected
-                                ? "border-accent bg-accent text-[#f1f7f8] dark:text-[#041214]"
+                                ? "border-accent bg-accent text-[#f5f1e6] dark:text-[#0b1221]"
                                 : "border-transparent"
                             }`}
                           >

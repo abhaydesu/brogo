@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { levelName, type Level } from "@/lib/taxonomy";
-import { Barcode, Plate, type PlateName, type Win } from "./art";
+import { Plate, type PlateName, type Win } from "./art";
 
 const LEVEL_BARS: Record<Level, number> = { beginner: 1, intermediate: 2, advanced: 3 };
 
@@ -23,7 +23,7 @@ export function LevelMeter({ level, showLabel = true }: { level: Level; showLabe
   );
 }
 
-/** Dashed mono section label (registration box). */
+/** Mono section label hung from a small bookmark ribbon. */
 export function Kicker({
   children,
   inverted = false,
@@ -35,11 +35,16 @@ export function Kicker({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 border border-dashed px-2.5 py-[5px] font-mono text-[10px] uppercase tracking-[0.16em] ${
-        inverted ? "border-white/30 text-white/75" : "border-line-strong text-fg-2"
+      className={`inline-flex items-start gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.16em] ${
+        inverted ? "text-white/80" : "text-fg-2"
       }`}
     >
-      {live ? <span className="live-dot inline-block size-[5px] bg-oxide" aria-hidden /> : null}
+      <span
+        aria-hidden
+        className={`ribbon -mt-[3px] block h-[19px] w-[9px] shrink-0 [--notch:4px] ${
+          inverted ? "bg-verdi" : "bg-oxide"
+        } ${live ? "live-dot" : ""}`}
+      />
       <span>{children}</span>
     </span>
   );
@@ -48,7 +53,7 @@ export function Kicker({
 /** Oxide stamp for essential readings. */
 export function EssentialStamp({ children = "Essential" }: { children?: ReactNode }) {
   return (
-    <span className="inline-flex items-center bg-oxide px-1.5 py-[2px] font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#f1f7f8]">
+    <span className="inline-flex items-center bg-oxide px-1.5 py-[2px] font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#f5f1e6]">
       {children}
     </span>
   );
@@ -147,7 +152,9 @@ export function PageHeader({
           />
         ) : null}
       </div>
-      <Barcode seed={title.length * 31 + 3} className="block h-2 w-full" />
+      <div aria-hidden className="border-t-[3px] border-fg pt-[3px]">
+        <div className="border-t border-fg" />
+      </div>
     </header>
   );
 }

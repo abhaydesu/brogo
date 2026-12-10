@@ -34,8 +34,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef4f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#041214" },
+    { media: "(prefers-color-scheme: light)", color: "#f2eee3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1221" },
   ],
 };
 
@@ -97,7 +97,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="w-full flex-1">{children}</main>
 
-        <footer className="relative isolate overflow-hidden bg-[#041214] pt-6 text-[#e8f2f3]">
+        <footer className="relative isolate overflow-hidden bg-[#0b1221] pt-6 text-[#ede8db]">
           <div className="mx-auto max-w-[1296px] px-5 sm:px-10">
             <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4">
               {FOOTER_COLS.map((col) => (
@@ -110,7 +110,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                       <li key={l.label}>
                         <Link
                           href={l.href}
-                          className="hover-fade font-mono text-[12px] tracking-[0.14em] text-white/55 uppercase hover:text-[#aeeeda]"
+                          className="hover-fade font-mono text-[12px] tracking-[0.14em] text-white/55 uppercase hover:text-[#f2c45a]"
                         >
                           {l.label}
                         </Link>
@@ -135,13 +135,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <svg width="0" height="0" className="absolute">
                 <defs>
                   <linearGradient id="footer-word" gradientUnits="userSpaceOnUse" x1="22" y1="-754" x2="2319" y2="200">
-                    <stop offset="0" stopColor="#e8f2f3" stopOpacity="0.07" />
-                    <stop offset="0.6" stopColor="#e8f2f3" stopOpacity="0.1" />
-                    <stop offset="1" stopColor="#aeeeda" stopOpacity="0.45" />
+                    <stop offset="0" stopColor="#ede8db" stopOpacity="0.07" />
+                    <stop offset="0.6" stopColor="#ede8db" stopOpacity="0.1" />
+                    <stop offset="1" stopColor="#f2c45a" stopOpacity="0.45" />
                   </linearGradient>
                 </defs>
               </svg>
-              <BrandWordmark fill="url(#footer-word)" ribbon="rgba(157,76,66,0.75)" className="block h-auto w-full" />
+              <BrandWordmark fill="url(#footer-word)" ribbon="rgba(180,70,47,0.75)" className="block h-auto w-full" />
             </div>
           </div>
 

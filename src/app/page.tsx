@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Suspense, type CSSProperties, type ReactNode } from "react";
-import { Barcode, MetaRow, Plate } from "@/components/art";
 import { EssentialStamp, Kicker, LevelMeter, formatMinutes } from "@/components/bits";
-import { HeroStack } from "@/components/hero-stack";
+import { Barcode, MetaRow, Plate } from "@/components/art";
+import { HeroSpread } from "@/components/hero-spread";
 import { HomePicker } from "@/components/home-picker";
 import { HowItWorks } from "@/components/how-it-works";
 import { ArrowRight } from "@/components/icons";
@@ -37,7 +37,7 @@ function Frame({
   rails?: string;
 }) {
   return (
-    <div className={`relative z-10 mx-auto max-w-[1296px] border-x border-dashed px-5 sm:px-10 ${rails} ${className}`}>
+    <div className={`relative z-10 mx-auto max-w-[1296px] border-x px-5 sm:px-10 ${rails} ${className}`}>
       <div className="mx-auto max-w-[1160px]">{children}</div>
     </div>
   );
@@ -137,22 +137,73 @@ function WireSkeleton() {
   );
 }
 
-/* ───────────── The catalog cabinet ───────────── */
+/* ───────────── The bookcase: one spine per topic ───────────── */
+
+const SPINES = [
+  { bg: "#2a4f8c", fg: "#f5f1e6", h: 90 },
+  { bg: "#0b1221", fg: "#f2c45a", h: 82 },
+  { bg: "#faf8f1", fg: "#0b1221", h: 96, ring: true },
+  { bg: "#152a4f", fg: "#f5f1e6", h: 86 },
+  { bg: "#f2c45a", fg: "#0b1221", h: 79 },
+  { bg: "#22427a", fg: "#f5f1e6", h: 93 },
+  { bg: "#e1dac8", fg: "#0b1221", h: 84, ring: true },
+  { bg: "#0b1221", fg: "#f5f1e6", h: 91 },
+  { bg: "#5274ad", fg: "#f5f1e6", h: 80 },
+];
+
+type Book = { href: string; code: string; label: string; count: number; bg: string; fg: string; h: number; ring?: boolean };
+
+function Spine({ b, flip = false, z = 1, depth = 10 }: { b: Book; flip?: boolean; z?: number; depth?: number }) {
+  return (
+    <li
+      className={`spine block-3d shrink-0 ${flip ? "flip" : ""}`}
+      style={
+        {
+          height: `${b.h}%`,
+          width: Math.min(124, 46 + b.count * 2),
+          zIndex: z,
+          "--d": `${depth}px`,
+          "--top": `color-mix(in srgb, ${b.bg} 78%, #fff)`,
+          "--side": `color-mix(in srgb, ${b.bg} 62%, #000)`,
+        } as CSSProperties
+      }
+    >
+      <Link
+        href={b.href}
+        title={`${b.label} · ${b.count} readings`}
+        className={`flex h-full flex-col items-center justify-between overflow-hidden py-3 shadow-[inset_-6px_0_10px_-6px_rgba(0,0,0,0.35),inset_6px_0_10px_-8px_rgba(255,255,255,0.35)] ${
+          b.ring ? "outline outline-1 -outline-offset-1 outline-[#a69c84]" : ""
+        }`}
+        style={{ background: b.bg, color: b.fg }}
+      >
+        <span className="flex w-full flex-col items-center gap-[3px]">
+          <span className="block h-px w-full bg-current opacity-30" />
+          <span className="font-mono text-[10px] tracking-[0.12em] uppercase tabular-nums opacity-80">{b.code}</span>
+          <span className="block h-px w-full bg-current opacity-30" />
+        </span>
+        <span className="min-h-0 flex-1 overflow-hidden py-3 font-serif text-[16px] leading-none tracking-[-0.01em] whitespace-nowrap [writing-mode:vertical-rl] rotate-180">
+          {b.label}
+        </span>
+        <span className="font-mono text-[10.5px] tabular-nums opacity-80">{b.count}</span>
+      </Link>
+    </li>
+  );
+}
 
 const WALL = { t: 54, s: 76, b: 48 };
 
-function Cabinet() {
-  const drawers = [
+function Bookshelf() {
+  const books: Book[] = [
     ...FIELDS.map((f, idx) => ({
       href: `/library?field=${f.id}`,
       code: String(idx + 1).padStart(2, "0"),
       label: f.name,
       count: LIBRARY.filter((i) => i.fields.includes(f.id)).length,
+      ...SPINES[idx % SPINES.length],
     })),
-    { href: "/library", code: "ALL", label: "The whole library", count: LIBRARY.length },
+    { href: "/library", code: "All", label: "The whole library", count: LIBRARY.length, bg: "#b4462f", fg: "#f5f1e6", h: 100 },
   ];
-  const cols = [drawers.slice(0, 5), drawers.slice(5)];
-
+  const mid = (books.length - 1) / 2;
   const wall = (shade: string): CSSProperties => ({
     backgroundImage: `var(--guilloche), ${shade}`,
     backgroundSize: "26px 26px, auto",
@@ -167,100 +218,71 @@ function Cabinet() {
         </span>
       </div>
 
-      {/* Desktop: neatly aligned drawers inside a crisp one-point-perspective cabinet */}
-      <div className="relative hidden h-[476px] border-x border-b border-dashed border-line md:block">
+      {/* Desktop: a recessed bookcase in one-point perspective */}
+      <div className="relative hidden h-[500px] border-x border-b border-dashed border-line md:block">
         <div
           className="absolute inset-0 bg-surface-3"
           style={{
-            ...wall("linear-gradient(180deg, rgba(4,18,20,.18), rgba(4,18,20,.06))"),
+            ...wall("linear-gradient(180deg, rgba(11,18,33,.2), rgba(11,18,33,.06))"),
             clipPath: `polygon(0 0, 100% 0, calc(100% - ${WALL.s}px) ${WALL.t}px, ${WALL.s}px ${WALL.t}px)`,
           }}
         />
         <div
           className="absolute inset-0 bg-surface-3"
           style={{
-            ...wall("linear-gradient(90deg, rgba(4,18,20,.1), rgba(4,18,20,.03))"),
+            ...wall("linear-gradient(90deg, rgba(11,18,33,.12), rgba(11,18,33,.03))"),
             clipPath: `polygon(0 0, ${WALL.s}px ${WALL.t}px, ${WALL.s}px calc(100% - ${WALL.b}px), 0 100%)`,
           }}
         />
         <div
           className="absolute inset-0 bg-surface-3"
           style={{
-            ...wall("linear-gradient(270deg, rgba(4,18,20,.1), rgba(4,18,20,.03))"),
+            ...wall("linear-gradient(270deg, rgba(11,18,33,.12), rgba(11,18,33,.03))"),
             clipPath: `polygon(100% 0, 100% 100%, calc(100% - ${WALL.s}px) calc(100% - ${WALL.b}px), calc(100% - ${WALL.s}px) ${WALL.t}px)`,
           }}
         />
+        {/* Shelf floor, in front */}
         <div
-          className="absolute inset-0 bg-surface-3"
+          className="absolute inset-0 bg-[#5c4a33]"
           style={{
-            ...wall("linear-gradient(0deg, rgba(4,18,20,.14), rgba(4,18,20,.04))"),
+            backgroundImage:
+              "repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 1px, transparent 1px 22px), linear-gradient(0deg, #3d3122, #6b5739)",
             clipPath: `polygon(${WALL.s}px calc(100% - ${WALL.b}px), calc(100% - ${WALL.s}px) calc(100% - ${WALL.b}px), 100% 100%, 0 100%)`,
           }}
         />
-        {/* Recessed back wall with crisp architectural seam */}
+        {/* Back wall */}
         <div
-          className="absolute border border-line-strong/60 bg-surface-2 shadow-[inset_0_10px_24px_rgba(4,18,20,0.08)]"
+          className="absolute border border-line-strong/60 bg-surface-2 shadow-[inset_0_18px_30px_rgba(11,18,33,0.14)]"
+          style={{ top: WALL.t, bottom: WALL.b, left: WALL.s, right: WALL.s }}
+        />
+        {/* Books against the back wall */}
+        <ul
+          className="absolute flex items-end justify-center gap-[6px] px-6 pt-10"
           style={{ top: WALL.t, bottom: WALL.b, left: WALL.s, right: WALL.s }}
         >
-          <span className="absolute inset-y-0 left-1/2 border-l border-dashed border-line-strong/60" />
-        </div>
-        {/* Evenly aligned drawers */}
-        <div
-          className="absolute grid grid-cols-2 content-center gap-x-8 px-7"
-          style={{ top: WALL.t, bottom: WALL.b, left: WALL.s, right: WALL.s }}
-        >
-          {cols.map((col, c) => (
-            <ul key={c} className="flex flex-col gap-3">
-              {col.map((d) => (
-                <li key={d.href}>
-                  <Link
-                    href={d.href}
-                    className="drawer group relative flex h-[54px] items-center justify-between gap-4 border border-line-strong/80 bg-surface px-4"
-                  >
-                    <span className="flex min-w-0 items-center gap-3">
-                      <span className="w-6 shrink-0 font-mono text-[10px] tracking-[0.1em] text-fg-3 tabular-nums">
-                        {d.code}
-                      </span>
-                      <span className="drawer-label hover-fade truncate font-mono text-[12.5px] tracking-[0.05em] text-fg uppercase">
-                        {d.label}
-                      </span>
-                    </span>
-                    <span className="flex shrink-0 items-center gap-2.5 font-mono text-[11px] text-fg-3 tabular-nums transition-colors group-hover:text-accent">
-                      {d.count}
-                      <span className="inline-flex gap-[2px]" aria-hidden>
-                        <span className="block h-3 w-[2px] bg-line-strong transition-colors group-hover:bg-accent" />
-                        <span className="block h-3 w-[2px] bg-line-strong/55 transition-colors group-hover:bg-accent/60" />
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {books.map((b, i) => (
+            <Spine key={b.href} b={b} flip={i > mid} z={i > mid ? 100 - i : i + 1} />
           ))}
-        </div>
+        </ul>
+        {/* Soft contact shadow where the books meet the shelf */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute h-6 bg-gradient-to-t from-[#0b1221]/25 to-transparent"
+          style={{ bottom: WALL.b, left: WALL.s, right: WALL.s }}
+        />
       </div>
 
-      {/* Mobile: plain drawer stack */}
-      <ul className="flex flex-col gap-2.5 py-6 md:hidden">
-        {drawers.map((d) => (
-          <li key={d.href}>
-            <Link
-              href={d.href}
-              className="drawer flex h-[52px] items-center justify-between border border-line-strong/80 bg-surface px-4"
-            >
-              <span className="flex min-w-0 items-center gap-3">
-                <span className="w-6 shrink-0 font-mono text-[10px] tracking-[0.1em] text-fg-3 tabular-nums">
-                  {d.code}
-                </span>
-                <span className="drawer-label truncate font-mono text-[12px] tracking-[0.05em] text-fg uppercase">
-                  {d.label}
-                </span>
-              </span>
-              <span className="font-mono text-[11px] text-fg-3 tabular-nums">{d.count}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {/* Mobile: a plain shelf that scrolls sideways */}
+      <div className="no-scrollbar -mx-5 overflow-x-auto px-5 md:hidden">
+        <div className="w-max min-w-full">
+          <ul className="flex h-[320px] items-end gap-[6px] px-2 pt-10">
+            {books.map((b, i) => (
+              <Spine key={b.href} b={b} z={i + 1} depth={8} />
+            ))}
+          </ul>
+          <div className="h-[14px] bg-[#5c4a33] shadow-[0_14px_22px_-12px_rgba(11,18,33,0.45)]" />
+        </div>
+      </div>
     </div>
   );
 }
@@ -329,21 +351,18 @@ export default function Home() {
       label: "New to this",
       gain: "Start with the classics, explained in plain words.",
       n: LIBRARY.filter((i) => i.level === "beginner").length,
-      bar: "bg-verdi",
     },
     {
       level: "intermediate",
       label: "Building things",
       gain: "Learn how real systems are designed and why.",
       n: LIBRARY.filter((i) => i.level === "intermediate").length,
-      bar: "bg-[#3fb7b0]",
     },
     {
       level: "advanced",
       label: "Experienced",
       gain: "Go deep on research papers and outage reports.",
       n: LIBRARY.filter((i) => i.level === "advanced").length,
-      bar: "bg-[#012a30] outline outline-1 outline-[#aeeeda]/25",
     },
   ] as const;
 
@@ -367,12 +386,9 @@ export default function Home() {
 
   return (
     <>
-      {/* ═════════ 1 · Hero: the archive in perspective ═════════ */}
+      {/* ═════════ 1 · Hero: the open book ═════════ */}
       <section className="paper-grain overflow-hidden">
-        <div className="relative z-10 mx-auto max-w-[1296px] border-x border-dashed border-line">
-          <span aria-hidden className="absolute inset-y-0 left-[15%] hidden border-l border-dashed border-line lg:block" />
-          <span aria-hidden className="absolute inset-y-0 right-[15%] hidden border-l border-dashed border-line lg:block" />
-
+        <div className="relative z-10 mx-auto max-w-[1296px] border-x border-line">
           <div className="fade-in relative px-5 pt-20 text-center sm:pt-28">
             <h1 className="mx-auto max-w-[900px] font-serif text-[46px] font-normal leading-[0.98] tracking-[-0.04em] text-balance text-fg sm:text-[82px]">
               The best engineering reading, made easy.
@@ -405,34 +421,85 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative mt-8 sm:-mt-2">
-            <HeroStack />
+          <div className="relative mt-8 sm:mt-2">
+            <HeroSpread />
           </div>
         </div>
 
-        {/* Meta strip · barcode · value outcomes */}
-        <div className="relative z-10 border-t border-dashed border-line">
-          <div className="mx-auto max-w-[1296px] border-x border-dashed border-line px-5 py-4 sm:px-6">
-            <MetaRow />
-          </div>
-        </div>
-        <Barcode seed={11} className="relative z-10 block h-5 w-full" />
-        <div className="relative z-10 border-b border-dashed border-line">
-          <div className="mx-auto grid max-w-[1296px] divide-y divide-dashed divide-line border-x border-dashed border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            {[
-              ["Library", `${LIBRARY.length} must-read papers and posts, each with a plain-English summary.`],
-              ["Reading paths", `${PATHS.length} step-by-step paths, with a small project to build at each step.`],
-              ["Latest", `New posts from ${SOURCES.length} engineering teams and labs, in one feed, every hour.`],
-            ].map(([title, desc], idx) => (
-              <div key={title} className="px-6 py-8 sm:px-10 sm:py-10">
-                <p className="font-mono text-[10.5px] tracking-[0.14em] text-fg-3 uppercase tabular-nums">
-                  0{idx + 1} {"//"} Feature
-                </p>
-                <p className="mt-3 font-serif text-[28px] leading-[1.08] font-normal tracking-[-0.025em] text-fg sm:text-[32px]">
-                  {title}
-                </p>
-                <p className="mt-2.5 text-[14.5px] leading-relaxed text-fg-2">{desc}</p>
-              </div>
+        {/* The three features: plate-topped panels */}
+        <div className="relative z-10 border-y border-dashed border-line bg-surface-2">
+          <div className="mx-auto grid max-w-[1296px] gap-6 border-x border-dashed border-line px-5 py-12 sm:grid-cols-3 sm:px-10 sm:py-16">
+            {(
+              [
+                {
+                  href: "/library",
+                  n: LIBRARY.length,
+                  unit: "readings",
+                  title: "Library",
+                  desc: "Must-read papers and posts, each with a plain-English summary.",
+                  plate: "rookery",
+                  pos: "50% 30%",
+                  win: "left-[10%] top-[18%] h-[56%] w-[22%] bg-[#152a4f]/85 mix-blend-multiply",
+                  bar: "bg-verdi",
+                },
+                {
+                  href: "/paths",
+                  n: PATHS.length,
+                  unit: "paths",
+                  title: "Reading paths",
+                  desc: "Step-by-step paths, with a small project to build at each step.",
+                  plate: "chicago",
+                  pos: "60% 55%",
+                  win: "left-[14%] top-[30%] h-[40%] w-[16%] bg-[#f2c45a]/70",
+                  bar: "bg-cyan",
+                },
+                {
+                  href: "/latest",
+                  n: SOURCES.length,
+                  unit: "sources",
+                  title: "Latest",
+                  desc: "New posts from engineering teams and labs, in one feed, every hour.",
+                  plate: "chicago",
+                  pos: "72% 22%",
+                  win: "left-[12%] top-[22%] h-[30%] w-[12%] bg-[#b4462f]",
+                  bar: "bg-oxide",
+                },
+              ] as const
+            ).map((f, idx) => (
+              <Link
+                key={f.href}
+                href={f.href}
+                className="group relative flex flex-col border border-line bg-surface shadow-[0_1px_0_var(--line),0_22px_40px_-28px_rgba(11,18,33,0.55)] transition-[transform,box-shadow,border-color] duration-200 ease-[var(--ease-out)] hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_1px_0_var(--line),0_30px_50px_-28px_rgba(11,18,33,0.7)]"
+              >
+                {/* Framed plate with a colour window that slides on hover */}
+                <div className="m-2 border border-dashed border-line-strong/70 p-1.5">
+                  <Plate name={f.plate} position={f.pos} sizes="400px" className="h-[132px] shadow-[inset_0_0_0_1px_rgba(11,18,33,0.15)]">
+                    <span
+                      aria-hidden
+                      className={`absolute transition-transform duration-700 ease-[var(--ease-in-out)] group-hover:translate-x-[240%] ${f.win}`}
+                    />
+                    <span className="absolute top-2 left-2 bg-[#0b1221]/85 px-1.5 py-[3px] font-mono text-[9.5px] tracking-[0.14em] text-white/80 uppercase backdrop-blur-sm">
+                      Plate 0{idx + 1}
+                    </span>
+                  </Plate>
+                </div>
+
+                <div className="flex flex-1 flex-col px-6 pt-4 pb-5">
+                  <p className="font-mono text-[10.5px] tracking-[0.14em] text-fg-3 uppercase tabular-nums">
+                    0{idx + 1} {"//"} Feature
+                  </p>
+                  <p className="mt-2 font-serif text-[30px] leading-[1.08] tracking-[-0.025em] text-fg">{f.title}</p>
+                  <p className="mt-2.5 mb-6 text-[14.5px] leading-relaxed text-fg-2">{f.desc}</p>
+                  <div className="mt-auto flex items-end justify-between border-t border-dashed border-line pt-4">
+                    <p className="flex items-baseline gap-2">
+                      <span className="font-serif text-[30px] leading-none tracking-[-0.02em] text-fg tabular-nums">{f.n}</span>
+                      <span className="font-mono text-[10.5px] tracking-[0.12em] text-fg-3 uppercase">{f.unit}</span>
+                    </p>
+                    <ArrowRight className="card-arrow size-4 text-fg-2 group-hover:translate-x-1 group-hover:text-fg" />
+                  </div>
+                </div>
+                <span aria-hidden className={`block h-[3px] w-full ${f.bar}`} />
+              </Link>
             ))}
           </div>
         </div>
@@ -457,7 +524,7 @@ export default function Home() {
             </div>
           </div>
 
-          <ol className="mt-14 grid divide-y divide-dashed divide-line border-t border-dashed border-line md:grid-cols-3 md:divide-x md:divide-y-0">
+          <ol className="mt-14 grid divide-y divide-line border-t border-line md:grid-cols-3 md:divide-x md:divide-y-0">
             {pillars.map((p) => (
               <li key={p.n} className="py-7 md:px-7 md:first:pl-0 md:last:pr-0">
                 <p className="font-mono text-[10.5px] tracking-[0.14em] text-fg-3 uppercase tabular-nums">{p.n}</p>
@@ -470,7 +537,7 @@ export default function Home() {
           </ol>
 
           <div className="mt-8">
-            <Cabinet />
+            <Bookshelf />
           </div>
         </Frame>
       </section>
@@ -478,91 +545,80 @@ export default function Home() {
       {/* Perspective floor into the cyanotype band */}
       <div aria-hidden className="floor-drop" />
 
-      {/* ═════════ 3 · Cyanotype: what you gain ═════════ */}
-      <section className="cyan-weave">
-        <div className="relative z-10 mx-auto max-w-[1296px] px-5 pt-14 sm:px-10 sm:pt-20">
-          <div className="mx-auto max-w-[1160px] border border-white/10 bg-[#002d33]/30 p-7 sm:p-12">
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
-              <div className="flex flex-col">
-                <Kicker inverted>For every level</Kicker>
-                <h2 className="mt-5 font-serif text-[38px] font-normal leading-[1.04] tracking-[-0.03em] text-white sm:text-[46px]">
-                  Start wherever you are.
-                </h2>
-                <p className="mt-5 max-w-[40ch] text-[15.5px] leading-relaxed text-white/75">
-                  Pick your level and get readings that fit.
-                </p>
-                <div aria-hidden className="guilloche-dark mt-10 hidden min-h-[140px] flex-1 lg:block" />
+      {/* ═════════ 3 · Cyanotype: a blueprint staircase of levels ═════════ */}
+      <div className="bg-[#0b1221]">
+        <section className="cyan-weave dog-ear-bottom [--fold:96px]">
+          <div className="relative z-10 mx-auto max-w-[1296px] px-5 pt-16 pb-28 sm:px-10 sm:pt-24 sm:pb-36">
+            <div className="mx-auto max-w-[1160px]">
+              <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+                <div>
+                  <Kicker inverted>For every level</Kicker>
+                  <h2 className="mt-5 font-serif text-[38px] font-normal leading-[1.04] tracking-[-0.03em] text-white sm:text-[50px]">
+                    Start wherever you are.
+                  </h2>
+                  <p className="mt-5 max-w-[40ch] text-[15.5px] leading-relaxed text-white/75">
+                    Pick your level and get readings that fit.
+                  </p>
+                </div>
+
+                {/* Elevation drawing: three steps */}
+                <div>
+                  <p className="flex justify-between font-mono text-[10px] tracking-[0.14em] text-white/50 uppercase">
+                    <span>Section A–A · Reading depth</span>
+                    <span className="hidden sm:inline">Scale 1 : {LIBRARY.length}</span>
+                  </p>
+                  <div className="mt-10 grid grid-cols-1 gap-10 pr-6 sm:h-[400px] sm:grid-cols-3 sm:items-end sm:gap-0">
+                    {tiers.map((t, idx) => (
+                      <Link
+                        key={t.level}
+                        href={`/library?level=${t.level}`}
+                        className="block-3d group flex flex-col border-t-2 border-l-2 border-white/80 bg-[#1d3a6c] p-5 shadow-[0_30px_40px_-24px_rgba(6,11,23,0.7)] transition-colors hover:bg-[#244682]"
+                        style={
+                          {
+                            height: `var(--step-h)`,
+                            "--step-h": `${46 + idx * 27}%`,
+                            "--d": "24px",
+                            "--top": "linear-gradient(90deg, rgba(255,255,255,.28), rgba(255,255,255,.16))",
+                            "--side": "#10264a",
+                            zIndex: idx + 1,
+                          } as CSSProperties
+                        }
+                      >
+                        <span aria-hidden className="hatch pointer-events-none absolute inset-0" />
+                        <p className="relative font-mono text-[10px] tracking-[0.14em] text-verdi uppercase">
+                          Step 0{idx + 1} · {t.level}
+                        </p>
+                        <p className="relative mt-2 font-serif text-[24px] leading-tight tracking-[-0.02em] text-white">{t.label}</p>
+                        <p className="relative mt-2 max-w-[26ch] text-[13.5px] leading-relaxed text-white/75">{t.gain}</p>
+                        <p className="relative mt-auto pt-6 font-mono text-[10.5px] tracking-[0.12em] text-white/80 uppercase tabular-nums">
+                          {t.n} readings <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                  <div aria-hidden className="hidden h-[2px] bg-white/80 sm:block" />
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 items-end gap-5 sm:grid-cols-3 sm:gap-6">
-                {tiers.map((t) => {
-                  const bars = Math.max(3, Math.round(t.n / 4.5));
-                  return (
-                    <Link
-                      key={t.level}
-                      href={`/library?level=${t.level}`}
-                      className="group relative flex h-full min-h-[360px] flex-col justify-end border-x border-dashed border-white/22 px-3.5 pt-4 pb-0 transition-colors hover:border-white/50 sm:px-4"
-                    >
-                      <p className="font-mono text-[10px] tracking-[0.14em] text-verdi/85 uppercase">{t.level}</p>
-                      <p className="mt-1.5 font-serif text-[22px] leading-tight font-normal tracking-[-0.02em] text-white sm:text-[24px]">
-                        {t.label}
-                      </p>
-                      <p className="mt-2 text-[13.5px] leading-relaxed text-white/70">{t.gain}</p>
-                      <div className="mt-5 flex flex-col gap-[6px]">
-                        {Array.from({ length: bars }).map((_, i) => (
-                          <span
-                            key={i}
-                            className={`bar-weave block h-[13px] w-full transition-opacity duration-300 group-hover:opacity-100 sm:h-[15px] ${t.bar} ${
-                              i < bars - 1 ? "opacity-90" : ""
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <p className="mt-4 border-t border-dashed border-white/22 py-3 font-mono text-[10px] tracking-[0.12em] text-white/75 uppercase tabular-nums">
-                        {t.n} readings · Explore →
-                      </p>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="mt-14 grid gap-10 border-t border-dashed border-white/15 pt-10 md:grid-cols-2 md:gap-16">
-              <div>
-                <h3 className="flex items-center gap-2.5 font-serif text-[23px] font-normal tracking-[-0.015em] text-white">
-                  <svg viewBox="0 0 16 16" className="size-4 text-verdi" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
-                    <path d="M3 1.5h7l3 3v10H3zM10 1.5v3h3M5.5 9l2 2 3.5-4" />
-                  </svg>
-                  Carefully chosen
-                </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-white/75">
-                  Every pick has won an award, is taught at top universities, or is a respected engineering
-                  write-up.
-                </p>
-              </div>
-              <div>
-                <h3 className="flex items-center gap-2.5 font-serif text-[23px] font-normal tracking-[-0.015em] text-white">
-                  <svg viewBox="0 0 16 16" className="size-4 text-verdi" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
-                    <circle cx="8" cy="8" r="6.5" />
-                    <path d="M8 4.5 11.5 8 8 11.5 4.5 8z" />
-                  </svg>
-                  Free and private
-                </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-white/75">
-                  Save readings and track your progress in your browser. No account needed.
-                </p>
+              <div className="mt-16 grid gap-10 border-t border-white/20 pt-10 md:grid-cols-2 md:gap-16">
+                <div>
+                  <h3 className="font-serif text-[23px] font-normal tracking-[-0.015em] text-white">Carefully chosen</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-white/75">
+                    Every pick has won an award, is taught at top universities, or is a respected engineering
+                    write-up.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-serif text-[23px] font-normal tracking-[-0.015em] text-white">Free and private</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-white/75">
+                    Save readings and track your progress in your browser. No account needed.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Thinning stripes into the carbon band */}
-        <div aria-hidden className="relative z-10 mt-20 flex flex-col bg-[#041214] sm:mt-28">
-          {[11, 8, 7, 6, 5, 4, 3, 3, 2, 1].map((h, i) => (
-            <div key={i} className="bar-weave bg-[#0b6670]" style={{ height: h, marginBottom: 3 + i * 1.6 }} />
-          ))}
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* ═════════ 4 · Carbon: how brogo works ═════════ */}
       <HowItWorks />
@@ -571,7 +627,7 @@ export default function Home() {
       <HomePicker />
 
       {/* ═════════ 6 · The canon ═════════ */}
-      <section className="paper-grain border-t border-dashed border-line">
+      <section className="paper-grain border-t border-line">
         <Frame className="py-20 sm:py-28">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
@@ -591,7 +647,7 @@ export default function Home() {
               <Link
                 key={i.id}
                 href={`/library/${i.id}`}
-                className="group flex h-full flex-col drop-shadow-[0_12px_22px_rgba(4,18,20,0.12)] transition-[filter,transform] duration-200 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:drop-shadow-[0_18px_30px_rgba(4,18,20,0.18)] dark:drop-shadow-[0_16px_28px_rgba(0,0,0,0.55)]"
+                className="group flex h-full flex-col drop-shadow-[0_12px_22px_rgba(11,18,33,0.12)] transition-[filter,transform] duration-200 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:drop-shadow-[0_18px_30px_rgba(11,18,33,0.18)] dark:drop-shadow-[0_16px_28px_rgba(0,0,0,0.55)]"
               >
                 {/* Outer 1px border shell that follows the 45° dog-ear silhouette */}
                 <div className="folio flex flex-1 bg-line-strong/90 p-px transition-colors duration-150 [--fold:28px] group-hover:bg-accent">
@@ -657,7 +713,7 @@ export default function Home() {
       </section>
 
       {/* ═════════ 7 · Slate: the live wire ═════════ */}
-      <section className="paper-grain border-t border-dashed border-line bg-surface-3">
+      <section className="paper-grain border-t border-line bg-surface-3">
         <Frame className="pt-20 pb-28 sm:pt-28 sm:pb-36">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
@@ -691,7 +747,7 @@ export default function Home() {
       {/* ═════════ 8 · Collage call to action, straddling into the footer ═════════ */}
       <section className="relative overflow-hidden">
         <div aria-hidden className="paper-grain absolute inset-x-0 top-0 h-[52%] bg-surface-3" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-[48%] bg-[#041214]" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-[48%] bg-[#0b1221]" />
 
         <div className="relative mx-auto max-w-[1296px] px-5 pb-24 sm:px-10 sm:pb-32">
           {/* Scraps */}
@@ -700,7 +756,7 @@ export default function Home() {
               name="rookery"
               position="40% 30%"
               sizes="300px"
-              className="torn absolute top-[2%] left-[3%] h-[220px] w-[300px] -rotate-[4deg] shadow-[0_18px_30px_-12px_rgba(4,18,20,0.4)]"
+              className="torn absolute top-[2%] left-[3%] h-[220px] w-[300px] -rotate-[4deg] shadow-[0_18px_30px_-12px_rgba(11,18,33,0.4)]"
               windows={[{ x: 8, y: 12, w: 22, h: 26, tone: "oxide" }]}
             />
             <span className="absolute top-[30%] left-[8%] h-[150px] w-[120px] rotate-[2deg] bg-verdi/90" />
@@ -711,15 +767,15 @@ export default function Home() {
               className="torn absolute top-[52%] left-[1%] h-[170px] w-[240px] rotate-[3deg] shadow-[0_18px_30px_-12px_rgba(0,0,0,0.6)]"
             />
             <div className="cyan-weave absolute top-[44%] right-[4%] h-[300px] w-[440px]" />
-            <Barcode seed={3} runs={[{ a: "#2f7a52", b: "#7fd8c8", share: 1 }]} className="absolute top-[10%] right-[24%] h-5 w-24" />
-            <Barcode seed={5} runs={[{ a: "#007582", b: "#5fb9bf", share: 1 }]} className="absolute top-[18%] right-[8%] h-6 w-14" />
-            <Barcode seed={9} runs={[{ a: "#9d4c42", b: "#d39a8f", share: 1 }]} className="absolute top-[26%] right-[14%] h-5 w-10" />
-            <Barcode seed={13} runs={[{ a: "#0e9aa3", b: "#6fd3c8", share: 1 }]} className="absolute top-[34%] right-[6%] h-5 w-16" />
-            <Barcode seed={17} runs={[{ a: "#6a7f83", b: "#b4c6c8", share: 1 }]} className="absolute bottom-[14%] left-[22%] h-5 w-36" />
-            <Barcode seed={19} runs={[{ a: "#aeeeda", b: "#e6fbf4", share: 1 }]} className="absolute bottom-[24%] left-[12%] h-5 w-10" />
+            <Barcode seed={3} runs={[{ a: "#b98a2c", b: "#e9b443", share: 1 }]} className="absolute top-[10%] right-[24%] h-5 w-24" />
+            <Barcode seed={5} runs={[{ a: "#2a4f8c", b: "#8ba3cf", share: 1 }]} className="absolute top-[18%] right-[8%] h-6 w-14" />
+            <Barcode seed={9} runs={[{ a: "#b4462f", b: "#e3a08d", share: 1 }]} className="absolute top-[26%] right-[14%] h-5 w-10" />
+            <Barcode seed={13} runs={[{ a: "#3d66ad", b: "#f0c45e", share: 1 }]} className="absolute top-[34%] right-[6%] h-5 w-16" />
+            <Barcode seed={17} runs={[{ a: "#7e7968", b: "#cbc2aa", share: 1 }]} className="absolute bottom-[14%] left-[22%] h-5 w-36" />
+            <Barcode seed={19} runs={[{ a: "#f2c45a", b: "#fbefcd", share: 1 }]} className="absolute bottom-[24%] left-[12%] h-5 w-10" />
           </div>
 
-          <div className="relative mx-auto mt-6 max-w-[840px] border border-line bg-surface shadow-[0_30px_60px_-30px_rgba(4,18,20,0.5)]">
+          <div className="relative mx-auto mt-6 max-w-[840px] border border-line bg-surface shadow-[0_30px_60px_-30px_rgba(11,18,33,0.5)]">
             <div className="m-3 border border-dashed border-line px-6 pt-14 pb-10 text-center sm:px-14 sm:pt-20">
               <h2 className="font-serif text-[40px] font-normal leading-[1.02] tracking-[-0.035em] text-fg sm:text-[58px]">
                 Start reading today.

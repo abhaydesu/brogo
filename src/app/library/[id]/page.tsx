@@ -151,7 +151,7 @@ export default async function ItemPage({ params }: PageProps<"/library/[id]">) {
           {item.build ? (
             <section className="obsidian-weave border border-white/15 p-6 text-white sm:p-8">
               <div className="relative z-10">
-                <h2 className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#aeeeda]">
+                <h2 className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#f2c45a]">
                   <HammerIcon /> Build it yourself · Pass 03
                 </h2>
                 <p className="mt-3 text-[16px] leading-relaxed text-white">{item.build}</p>

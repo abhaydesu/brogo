@@ -114,11 +114,11 @@ export function HomePicker() {
             </p>
           </div>
 
-          <div className="mt-12 border border-line">
+          <div className="mt-12 border border-line bg-surface shadow-[0_2px_0_var(--line),0_50px_80px_-50px_rgba(11,18,33,0.6)]">
             <div className="grid lg:grid-cols-2">
               {/* Left: sentence picker on textured stock */}
               <div className="relative overflow-hidden bg-surface-2">
-                <span aria-hidden className="guilloche absolute inset-y-0 left-0 w-10 opacity-70 [mask-image:linear-gradient(90deg,#000,transparent)]" />
+                <span aria-hidden className="absolute inset-y-0 left-10 w-px bg-oxide/45 sm:left-[2.6rem]" />
                 <div className="relative flex h-full flex-col px-7 py-10 sm:px-14 sm:py-14">
                   <p className="font-mono text-[10.5px] tracking-[0.14em] text-fg-3 uppercase">Tell us where you are</p>
                   <p className="mt-4 font-serif text-[30px] font-normal leading-[1.18] tracking-[-0.025em] text-fg sm:text-[36px]">
@@ -178,31 +178,31 @@ export function HomePicker() {
                 className="min-h-[600px] border-t border-line lg:border-t-0 lg:border-l"
               >
                 <div key={`${field}-${level}`} className="absolute inset-4 sm:inset-8">
-                  <div className="relative h-full overflow-hidden border border-[#aeeeda]/30 bg-[#041214]/45 backdrop-blur-[1.5px]">
-                    <div className="m-2 h-[calc(100%-1rem)] border border-dashed border-[#aeeeda]/20 px-5 py-5 sm:px-7 sm:py-6">
+                  <div className="relative h-full overflow-hidden border border-[#f2c45a]/30 bg-[#0b1221]/55 shadow-[0_30px_50px_-18px_rgba(0,0,0,0.75),0_0_0_1px_rgba(0,0,0,0.2)] backdrop-blur-[1.5px] [transform:perspective(1400px)_rotateY(-4deg)_translateZ(18px)]">
+                    <div className="m-2 h-[calc(100%-1rem)] border border-dashed border-[#f2c45a]/20 px-5 py-5 sm:px-7 sm:py-6">
                       <dl className="grid grid-cols-[88px_1fr] gap-y-1.5 font-mono text-[10.5px] tracking-[0.12em] uppercase">
-                        <dt className="text-[#aeeeda]/50">Path:</dt>
-                        <dd className="truncate text-[#e8f2f3]/85">{fieldById[field].name}</dd>
-                        <dt className="text-[#aeeeda]/50">Modules:</dt>
-                        <dd className="text-[#e8f2f3]/85 tabular-nums">
+                        <dt className="text-[#f2c45a]/50">Path:</dt>
+                        <dd className="truncate text-[#ede8db]/85">{fieldById[field].name}</dd>
+                        <dt className="text-[#f2c45a]/50">Modules:</dt>
+                        <dd className="text-[#ede8db]/85 tabular-nums">
                           {path?.modules.length ?? 0} · ~{path?.weeks ?? 0} weeks
                         </dd>
-                        <dt className="text-[#aeeeda]/50">Matched:</dt>
-                        <dd className="text-[#e8f2f3]/85">{LEVEL_PHRASE[levelIdx].tab}</dd>
+                        <dt className="text-[#f2c45a]/50">Matched:</dt>
+                        <dd className="text-[#ede8db]/85">{LEVEL_PHRASE[levelIdx].tab}</dd>
                       </dl>
 
                       {path ? (
-                        <ol className="mt-5 space-y-1 text-[14px] text-[#e8f2f3]/80">
+                        <ol className="mt-5 space-y-1 text-[14px] text-[#ede8db]/80">
                           {path.modules.map((m, i) => (
                             <li key={m.title} className="flex gap-3">
-                              <span className="font-mono text-[11px] text-[#aeeeda]/55 tabular-nums">0{i + 1}</span>
+                              <span className="font-mono text-[11px] text-[#f2c45a]/55 tabular-nums">0{i + 1}</span>
                               <span className="truncate">{m.title}</span>
                             </li>
                           ))}
                         </ol>
                       ) : null}
 
-                      <p className="mt-6 font-mono text-[10px] tracking-[0.14em] text-[#aeeeda]/55 uppercase">Read these first</p>
+                      <p className="mt-6 font-mono text-[10px] tracking-[0.14em] text-[#f2c45a]/55 uppercase">Read these first</p>
                       <ul className="mt-2 space-y-2.5">
                         {picks.map((i) => (
                           <li key={i.id} className="row-link relative">
@@ -210,23 +210,18 @@ export function HomePicker() {
                               href={`/library/${i.id}`}
                               className="row-title block font-serif text-[17px] leading-snug tracking-[-0.01em] text-white after:absolute after:inset-0"
                             >
-                              <span className="bg-[#aeeeda]/12 box-decoration-clone px-1 outline outline-1 outline-[#aeeeda]/30">
+                              <span className="bg-[#f2c45a]/12 box-decoration-clone px-1 outline outline-1 outline-[#f2c45a]/30">
                                 {i.title}
                               </span>
                             </Link>
-                            <p className="mt-1 pl-1 font-mono text-[10.5px] tracking-[0.06em] text-[#e8f2f3]/45">
+                            <p className="mt-1 pl-1 font-mono text-[10.5px] tracking-[0.06em] text-[#ede8db]/45">
                               {i.year} · {formatMinutes(i.minutes)}
-                              {i.essential ? <span className="ml-2 text-[#d39a8f]">· Essential</span> : null}
+                              {i.essential ? <span className="ml-2 text-[#e3a08d]">· Essential</span> : null}
                             </p>
                           </li>
                         ))}
                       </ul>
                     </div>
-                    {/* Scanning rule */}
-                    <span
-                      aria-hidden
-                      className="scan-line pointer-events-none absolute inset-y-0 w-[3px] -translate-x-1/2 bg-[#aeeeda] shadow-[0_0_24px_4px_rgba(174,238,218,0.45)]"
-                    />
                   </div>
                 </div>
               </Plate>

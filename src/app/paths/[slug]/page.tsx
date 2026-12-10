@@ -153,7 +153,7 @@ export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
 
                 <div className="obsidian-weave mt-6 border border-white/15 p-6 text-white sm:p-7">
                   <div className="relative z-10">
-                    <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#aeeeda]">
+                    <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#f2c45a]">
                       <HammerIcon /> Build project · Pass 03
                     </p>
                     <p className="mt-2.5 font-serif text-[22px] font-normal tracking-[-0.015em] text-white">
@@ -162,7 +162,7 @@ export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
                     <ol className="mt-4 space-y-2.5">
                       {m.project.steps.map((s, si) => (
                         <li key={si} className="grid grid-cols-[24px_1fr] text-[14.5px] leading-relaxed text-white/75">
-                          <span className="pt-[3px] font-mono text-[11px] text-[#6fd3c8] tabular-nums">{si + 1}.</span>
+                          <span className="pt-[3px] font-mono text-[11px] text-[#f0c45e] tabular-nums">{si + 1}.</span>
                           <span>{s}</span>
                         </li>
                       ))}
